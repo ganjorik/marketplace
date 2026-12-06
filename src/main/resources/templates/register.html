@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация — Барахолка</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<h1>Регистрация</h1>
+<form th:action="@{/register}" th:object="${form}" method="post">
+    <p>
+        <label>Логин: <input type="text" th:field="*{username}"></label>
+        <span class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span>
+    </p>
+    <p>
+        <label>Пароль: <input type="password" th:field="*{password}"></label>
+        <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+    </p>
+    <p>
+        <label>Повторите пароль: <input type="password" th:field="*{confirmPassword}"></label>
+        <span class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+    </p>
+    <p>
+        <label>Имя: <input type="text" th:field="*{fullName}"></label>
+        <span class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+    </p>
+    <p>
+        <label>Телефон: <input type="tel" th:field="*{phone}" placeholder="+375 29 123-45-67"></label>
+        <span class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+    </p>
+    <p>
+        <label>Город:
+            <select th:field="*{city}">
+                <option value="">— выберите —</option>
+                <option th:each="c : ${cities}" th:value="${c}" th:text="${c.displayName}"></option>
+            </select>
+        </label>
+        <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+    </p>
+    <button type="submit">Зарегистрироваться</button>
+</form>
+</body>
+</html>

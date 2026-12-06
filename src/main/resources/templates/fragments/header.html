@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="header">
+    <a th:href="@{/}">Главная</a> |
+    <a th:href="@{/listings/new}">Подать объявление</a> |
+    <span sec:authorize="isAuthenticated()">
+                <a th:href="@{/me}">Мои объявления</a> |
+        Вы вошли как <b sec:authentication="name">user</b>
+        <form th:action="@{/logout}" method="post" style="display: inline">
+            <button type="submit">Выйти</button>
+        </form>
+    </span>
+    <span sec:authorize="!isAuthenticated()">
+        <a th:href="@{/login}">Войти</a> |
+        <a th:href="@{/register}">Регистрация</a>
+    </span>
+    <hr>
+</header>
+</body>
+</html>

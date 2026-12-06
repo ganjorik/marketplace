@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${listing.title} + ' — Барахолка'">Объявление</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h1 th:text="${listing.title}">Название</h1>
+<p class="price"
+   th:text="${#numbers.formatDecimal(listing.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' р.'">100,00 р.</p>
+<p>
+  <span th:text="${listing.city.displayName}">Минск</span>,
+  <span th:text="${#temporals.format(listing.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2026</span>
+</p>
+
+<div class="photos" th:if="${!listing.photos.isEmpty()}">
+  <img th:each="photo : ${listing.photos}"
+       th:src="@{/photos/{name}(name=${photo.fileName})}" alt="Фото">
+</div>
+<p th:if="${listing.photos.isEmpty()}">Без фото</p>
+
+<p class="description" th:text="${listing.description}">Описание</p>
+
+<p>Продавец:
+  <a th:href="@{/sellers/{id}(id=${listing.seller.id})}"
+     th:text="${listing.seller.fullName}">Имя</a>
+</p>
+</body>
+</html>

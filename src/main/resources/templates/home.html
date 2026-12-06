@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Барахолка</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<form class="search" th:action="@{/}" method="get">
+    <input type="text" name="q" th:value="${q}" placeholder="Что ищете?" size="30">
+    <select name="city">
+        <option value="">Все города</option>
+        <option th:each="c : ${cities}" th:value="${c}" th:text="${c.displayName}"
+                th:selected="${c == city}"></option>
+    </select>
+    <select name="sort">
+        <option th:each="s : ${sorts}" th:value="${s}" th:text="${s.label}"
+                th:selected="${s == sort}"></option>
+    </select>
+    <button type="submit">Найти</button>
+</form>
+
+<p class="muted">Найдено: <span th:text="${listings.totalElements}">0</span></p>
+
+<div class="cards">
+    <th:block th:each="listing : ${listings.content}">
+        <div th:replace="~{fragments/listing-card :: card(${listing})}"></div>
+    </th:block>
+</div>
+<p th:if="${listings.isEmpty()}">Ничего не найдено.</p>
+
+<div class="pager" th:if="${listings.totalPages > 1}">
+    <a th:if="${listings.hasPrevious()}"
+       th:href="@{/(q=${q}, city=${city}, sort=${sort}, page=${listings.number - 1})}">← Назад</a>
+    <span th:text="|Страница ${listings.number + 1} из ${listings.totalPages}|">Страница 1 из 1</span>
+    <a th:if="${listings.hasNext()}"
+       th:href="@{/(q=${q}, city=${city}, sort=${sort}, page=${listings.number + 1})}">Вперёд →</a>
+</div>
+</body>
+</html>

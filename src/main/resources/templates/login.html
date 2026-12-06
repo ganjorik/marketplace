@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — Барахолка</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<h1>Вход</h1>
+<p th:if="${param.registered}" class="success">Регистрация прошла успешно. Войдите.</p>
+<p th:if="${param.error}" class="error">Неверный логин или пароль</p>
+<p th:if="${param.logout}" class="success">Вы вышли из аккаунта</p>
+<form th:action="@{/login}" method="post">
+    <p><label>Логин: <input type="text" name="username" required></label></p>
+    <p><label>Пароль: <input type="password" name="password" required></label></p>
+    <button type="submit">Войти</button>
+</form>
+<p>Нет аккаунта? <a th:href="@{/register}">Зарегистрироваться</a></p>
+</body>
+</html>

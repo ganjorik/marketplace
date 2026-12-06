@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Новое объявление — Барахолка</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<h1>Новое объявление</h1>
+<form th:action="@{/listings/new}" th:object="${form}" method="post" enctype="multipart/form-data">
+    <p>
+        <label>Название: <input type="text" th:field="*{title}" maxlength="100" size="50"></label>
+        <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+    </p>
+    <p>
+        <label>Описание:<br>
+            <textarea th:field="*{description}" rows="6" cols="60" maxlength="4000"></textarea>
+        </label>
+        <span class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+    </p>
+    <p>
+        <label>Цена, руб.: <input type="number" th:field="*{price}" min="0" step="0.01"></label>
+        <span class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+    </p>
+    <p>
+        <label>Город:
+            <select th:field="*{city}">
+                <option value="">— выберите —</option>
+                <option th:each="c : ${cities}" th:value="${c}" th:text="${c.displayName}"></option>
+            </select>
+        </label>
+        <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+    </p>
+    <p>
+        <label>Фото (до 9, JPEG/PNG/WEBP):
+            <input type="file" name="photos" multiple accept="image/jpeg,image/png,image/webp">
+        </label>
+        <span class="error" th:if="${#fields.hasErrors('photos')}" th:errors="*{photos}"></span>
+    </p>
+    <button type="submit">Опубликовать</button>
+</form>
+</body>
+</html>

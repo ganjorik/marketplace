@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="card(listing)" class="card">
+    <a th:href="@{/listings/{id}(id=${listing.id})}">
+        <img th:if="${!listing.photos.isEmpty()}"
+             th:src="@{/photos/{name}(name=${listing.photos[0].fileName})}" alt="Фото">
+        <div th:if="${listing.photos.isEmpty()}" class="no-photo">Без фото</div>
+        <h3 th:text="${listing.title}">Название</h3>
+    </a>
+    <p class="card-price"
+       th:text="${#numbers.formatDecimal(listing.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' р.'">0 р.</p>
+    <p class="muted">
+        <span th:text="${listing.city.displayName}">Минск</span>,
+        <span th:text="${#temporals.format(listing.createdAt, 'dd.MM.yyyy')}">01.01.2026</span>
+    </p>
+</div>
+</body>
+</html>

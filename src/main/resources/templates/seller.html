@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${seller.fullName} + ' — Барахолка'">Продавец</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h1 th:text="${seller.fullName}">Имя</h1>
+<p>Город: <span th:text="${seller.city.displayName}">Минск</span></p>
+<p>На сайте с <span th:text="${#temporals.format(seller.createdAt, 'dd.MM.yyyy')}">01.01.2026</span></p>
+<p sec:authorize="isAuthenticated()">
+    Телефон: <span th:text="${seller.phone ?: 'не указан'}">+375...</span>
+</p>
+<p sec:authorize="!isAuthenticated()">
+    <a th:href="@{/login}">Войдите</a>, чтобы увидеть телефон
+</p>
+
+<h2>Объявления продавца (<span th:text="${listings.size()}">0</span>)</h2>
+<div class="cards">
+    <th:block th:each="listing : ${listings}">
+        <div th:replace="~{fragments/listing-card :: card(${listing})}"></div>
+    </th:block>
+</div>
+<p th:if="${listings.isEmpty()}">У продавца пока нет объявлений.</p>
+</body>
+</html>
