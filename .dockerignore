@@ -1,0 +1,6 @@
+target/
+uploads/
+config/
+.idea/
+.git/
+*.iml
