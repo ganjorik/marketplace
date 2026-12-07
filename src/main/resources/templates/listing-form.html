@@ -33,12 +33,28 @@
         <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
     </p>
     <p>
-        <label>Фото (до 9, JPEG/PNG/WEBP):
+        <label>Фото (до 9, каждое до 10 Mb, JPEG/PNG/WEBP):
             <input type="file" name="photos" multiple accept="image/jpeg,image/png,image/webp">
         </label>
         <span class="error" th:if="${#fields.hasErrors('photos')}" th:errors="*{photos}"></span>
     </p>
     <button type="submit">Опубликовать</button>
 </form>
+<script>
+    const MAX_PHOTOS = 9;
+    const MAX_SIZE = 10 * 1024 * 1024;
+    const photosInput = document.querySelector('input[name="photos"]');
+    photosInput.addEventListener('change', () => {
+        const files = Array.from(photosInput.files);
+        let problem = '';
+        if (files.length > MAX_PHOTOS) {
+            problem = 'Можно выбрать не больше ' + MAX_PHOTOS + ' фото';
+        } else if (files.some(file => file.size > MAX_SIZE)) {
+            problem = 'Каждое фото должно быть не больше 10 МБ';
+        }
+        photosInput.setCustomValidity(problem);
+        photosInput.reportValidity();
+    });
+</script>
 </body>
 </html>

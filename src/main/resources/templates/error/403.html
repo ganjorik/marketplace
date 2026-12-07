@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Доступ запрещён — Барахолка</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<h1>Доступ запрещён</h1>
+<p>Возможные причины:</p>
+<ul>
+    <li>форма устарела, например вы вышли из аккаунта в другой вкладке. Обновите страницу и отправьте форму ещё раз;</li>
+    <li>загружаемые файлы слишком большие: каждое фото — не больше 10 МБ.</li>
+</ul>
+<p><a th:href="@{/}">На главную</a></p>
+</body>
+</html>

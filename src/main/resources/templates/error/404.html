@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Страница не найдена — Барахолка</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<h1>Страница не найдена</h1>
+<p>Возможно, объявление удалено или в адресе ошибка.</p>
+<p><a th:href="@{/}">На главную</a></p>
+</body>
+</html>

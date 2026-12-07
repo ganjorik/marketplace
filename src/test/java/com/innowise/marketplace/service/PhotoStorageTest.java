@@ -48,4 +48,14 @@ class PhotoStorageTest {
 
         assertThat(tempDir.resolve(fileName)).doesNotExist();
     }
+
+    @Test
+    void saveRejectsTooLargeFile() throws IOException {
+        PhotoStorage storage = new PhotoStorage(tempDir.toString());
+        byte[] content = new byte[(int) PhotoStorage.MAX_SIZE_BYTES + 1];
+        MockMultipartFile file = new MockMultipartFile("photos", "big.jpg", "image/jpeg", content);
+
+        assertThatThrownBy(() -> storage.save(file)).isInstanceOf(InvalidPhotoException.class);
+        assertThat(tempDir).isEmptyDirectory();
+    }
 }

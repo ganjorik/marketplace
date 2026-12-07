@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ошибка — Барахолка</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<h1>Что-то пошло не так</h1>
+<p class="muted">Код ошибки: <span th:text="${status}">500</span> <span th:text="${error}">Internal Server Error</span></p>
+<p><a th:href="@{/}">На главную</a></p>
+</body>
+</html>

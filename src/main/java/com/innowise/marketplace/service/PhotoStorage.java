@@ -18,6 +18,8 @@ import java.util.UUID;
 @Component
 public class PhotoStorage {
 
+    public static final long MAX_SIZE_BYTES = 10L * 1024 * 1024;   // 10 МБ
+
     private static final Logger log = LoggerFactory.getLogger(PhotoStorage.class);
 
     private static final Map<String, String> EXTENSIONS = Map.of(
@@ -38,6 +40,10 @@ public class PhotoStorage {
         if (extension == null) {
             throw new InvalidPhotoException(
                     "Файл «" + file.getOriginalFilename() + "» — не JPEG, PNG или WEBP");
+        }
+        if (file.getSize() > MAX_SIZE_BYTES) {
+            throw new InvalidPhotoException(
+                    "Файл «" + file.getOriginalFilename() + "» больше 10 МБ");
         }
         String fileName = UUID.randomUUID() + extension;
         try (InputStream in = file.getInputStream()) {
